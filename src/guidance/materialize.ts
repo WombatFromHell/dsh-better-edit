@@ -15,7 +15,7 @@ import { SEED_VERSION, decideSeededFile, seedHash, type GuidanceFile } from "./s
 import { KNOWN_HISTORICAL_SEEDS } from "./seed-history.js";
 
 /** The presets shipped by the harness, each seeded with editable guidance. */
-export const DEFAULT_PRESETS: readonly string[] = ["standard", "ptc", "minimal", "cordis"];
+export const DEFAULT_PRESETS: readonly string[] = ["standard", "ptc", "minimal", "cordis", "chat"];
 
 /**
  * The root README: the per-preset customization convention users see in the
@@ -25,9 +25,9 @@ export const GUIDANCE_HOME_README = `# dsh-better-edit guidance
 
 Each agent preset has its own guidance directory here: \`<preset>/<section>.md\`.
 On first boot the plugin seeds the shipped presets (\`standard\`, \`ptc\`,
-\`minimal\`, \`cordis\`) with the compiled defaults. A seeded file is refreshed
-when a release changes the compiled default; unedited files carry no permanent
-provenance. Files you edit are never overwritten.
+\`minimal\`, \`cordis\`, \`chat\`) with the compiled defaults. A seeded file is
+refreshed when a release changes the compiled default; unedited files carry no
+permanent provenance. Files you edit are never overwritten.
 
 Each file is one tool section:
 
@@ -64,7 +64,7 @@ seeded directory, copy a seeded one to its name.
 export const GUIDANCE_HOME_README_ZH = `# dsh-better-edit 指引
 
 每个 agent preset 在这里都有自己的指引目录：\`<preset>/<section>.md\`。首次启动时
-插件会为随附的 preset（\`standard\`、\`ptc\`、\`minimal\`、\`cordis\`）写入编译内置的
+插件会为随附的 preset（\`standard\`、\`ptc\`、\`minimal\`、\`cordis\`、\`chat\`）写入编译内置的
 默认内容。当某个版本改动了编译内置默认值时，种子文件会被刷新；未编辑的文件不
 携带永久来源标记。你编辑过的文件绝不会被覆盖。
 

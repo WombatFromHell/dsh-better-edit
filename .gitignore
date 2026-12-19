@@ -12,4 +12,4 @@ tmp/
 __pycache__/
 dist/
 .lane/
-graft/
+/graft/

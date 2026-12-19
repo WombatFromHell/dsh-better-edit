@@ -9,7 +9,7 @@ import { decideSeededFile, seedHash } from "../src/guidance/seed.js";
 
 const FIXTURE_ROOT = fileURLToPath(new URL("./fixtures/guidance-seeds/", import.meta.url));
 
-const PRESETS = ["standard", "ptc", "minimal", "cordis"] as const;
+const PRESETS = ["standard", "ptc", "minimal", "cordis", "chat"] as const;
 
 type SeededFileName = "read.md" | "edit.md" | "undo_last_edit.md";
 
@@ -89,7 +89,7 @@ describe("guidance seed history — fixtures", () => {
 });
 
 describe("guidance seed history — ledger", () => {
-  it("keys all 4 presets x 3 section files", () => {
+  it("keys all 5 presets x 3 section files", () => {
     expect(Object.keys(KNOWN_HISTORICAL_SEEDS).sort()).toEqual(
       PRESETS.flatMap((preset) => FILES.map((file) => `${preset}/${file}`)).sort(),
     );
@@ -122,7 +122,7 @@ describe("guidance seed history — ledger", () => {
     }
   });
 
-  it("keeps each file's history identical across the four presets", () => {
+  it("keeps each file's history identical across the five presets", () => {
     for (const file of FILES) {
       for (const preset of PRESETS) {
         expect(ledgerFor(preset, file), `${preset}/${file} must match standard/${file}`).toEqual(

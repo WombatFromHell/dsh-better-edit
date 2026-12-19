@@ -14,6 +14,11 @@ All notable changes to this project will be documented in this file.
 ### Features
 
 * **canonical:** memoize `canonicalAsync` by lexical path with a one-`lstat` device/inode validation (60 s TTL, 1024-entry FIFO eviction, `canonicalSync` unmemoized, test-only fs/clock seam), so a warm edit pays one `lstat` per hashing call instead of one per path segment; records ADR-0069 and divergence D-38. (#377)
+* **guidance:** seed the `chat` preset alongside `standard`/`ptc`/`minimal`/`cordis`, so every default preset DSH 0.3.0-rc.4 ships has an editable guidance directory
+
+### Bug Fixes
+
+* **compat:** declare `engines.dsh ^0.3.0-rc.4`, so DSH refuses versions outside the tested line instead of loading on any release
 
 ## [1.8.0] - 2026-12-14
 

@@ -26,7 +26,8 @@ export interface SelfHealOptions {
   agent: unknown;
   agentCtx: {
     tools: { register(def: unknown): () => void };
-    on(event: string, handler: () => void): () => void;
+    // Ref: docs/dsh-unique-design.md — the watcher's single zero-arg "tools/change" call site accepts cordis's typed `on` (cordis 4.2+) and test fakes alike, hence the `any` seam.
+    on: (event: any, handler: (...args: any[]) => any) => any;
   };
   toolsSvc: unknown;
   /** Omitted when the install could not claim `read`; an absent definition is never healed. */

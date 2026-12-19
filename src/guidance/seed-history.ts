@@ -49,19 +49,19 @@ const UNDO_HISTORY: readonly string[] = [
 ];
 
 /** Presets the plugin seeds; mirrors `DEFAULT_PRESETS` in `./materialize.js`. */
-type SeededPreset = "standard" | "ptc" | "minimal" | "cordis";
+type SeededPreset = "standard" | "ptc" | "minimal" | "cordis" | "chat";
 
 /** Section files a seeded guidance directory carries. */
 type SeededFileName = "read.md" | "edit.md" | "undo_last_edit.md";
 
-/** The 12 seeded override-file keys, as a closed union. */
+/** The 15 seeded override-file keys, as a closed union. */
 type SeededKey = `${SeededPreset}/${SeededFileName}`;
 
 /**
  * Every hash this plugin has ever seeded, per override file. Presets share the
  * same per-file array because seeding never depended on the preset id.
  *
- * The `satisfies` clause proves the literal carries all 12 seeded keys; the
+ * The `satisfies` clause proves the literal carries all 15 seeded keys; the
  * annotation keeps the lookup surface keyed by {@link GuidanceFile}.
  */
 export const KNOWN_HISTORICAL_SEEDS: Readonly<Record<GuidanceFile, readonly string[]>> = {
@@ -77,4 +77,7 @@ export const KNOWN_HISTORICAL_SEEDS: Readonly<Record<GuidanceFile, readonly stri
   "cordis/read.md": READ_HISTORY,
   "cordis/edit.md": EDIT_HISTORY,
   "cordis/undo_last_edit.md": UNDO_HISTORY,
+  "chat/read.md": READ_HISTORY,
+  "chat/edit.md": EDIT_HISTORY,
+  "chat/undo_last_edit.md": UNDO_HISTORY,
 } satisfies Record<SeededKey, readonly string[]>;

@@ -10,7 +10,6 @@
  * @module test/integration/self-heal-step-admission
  */
 import { createScope } from "@deepseek-ai/dsh-scope";
-import { Session } from "@deepseek-ai/dsh-session";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -53,7 +52,7 @@ async function startWatchedSetup(): Promise<WatchedSetup> {
   const host = createHost();
   const agentKey = {
     id: "agent-1",
-    session: Session.create("self-heal-349" as never),
+    session: { id: "self-heal-349", header: { cwd: process.cwd() } } as never,
   };
   const scope = createScope(host.root, agentKey);
   const register = (def: unknown): (() => void) => scopedTools(scope.ctx).register(def);

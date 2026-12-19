@@ -7,9 +7,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-if (!process.env.DSH_HOME?.trim()) {
-  process.env.DSH_HOME = mkdtempSync(join(tmpdir(), "dsh-test-home-"));
-}
+process.env.DSH_HOME = mkdtempSync(join(tmpdir(), "dsh-test-home-"));
 
 globalThis.fetch = (() =>
   Promise.reject(new Error("network disabled in tests"))) as unknown as typeof fetch;

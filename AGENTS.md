@@ -6,6 +6,7 @@ A DeepSeek Harness (`dsh`) plugin: hashline-anchored `read`/`edit`/`undo_last_ed
 
 - **DeepSeek Harness**: baseline and the test-only `dsh-tools-next` alias are pinned in `package.json` + `pnpm-workspace.yaml` (#82). No peer range and no runtime version probing — compatibility rides the plugin surface plus optional-service fallbacks (`workingDirectory`, `agentPresets`, `systemPrompt.getSectionOrder`). Keep the `dsh-plugin-guidelines` skill's baseline in sync.
 - When runtime-probing agent assembly, call `assembleContextFor(agent)` / `assemble({ agent, scope: agent })`; `assemble({ agent })` shows the global view and hides per-agent tool shadows.
+- The `chat` preset's web-only allow-list filters the plugin's tools out by design (calls there return `UNKNOWN_TOOL`); probe tools with `ctx.tools.getAll(agent)` — the scope key is the agent object itself, so `getAll({ agent })` alone shows the unscoped view and a working shadow looks absent.
 
 ## Verification
 

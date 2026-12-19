@@ -3,7 +3,7 @@
 allowBuilds:
   esbuild: true
 
-# Test-only 0.2.2 tools alias needs peer links; baseline stays 0.2.1.
+# Test-only 0.2.2 tools alias needs peer links; baseline is 0.3.0-rc.4.
 autoInstallPeers: true
 
 minimumReleaseAgeExclude:

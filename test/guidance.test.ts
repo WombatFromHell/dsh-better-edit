@@ -941,7 +941,7 @@ describe("ensurePresetGuidance", () => {
       await ensurePresetGuidance(home);
       const manifest = await readManifest(home);
       expect(manifest.version).toBe(1);
-      expect(Object.keys(manifest.files)).toHaveLength(12);
+      expect(Object.keys(manifest.files)).toHaveLength(15);
       for (const section of GUIDANCE_SECTIONS) {
         const content = await readFile(join(home, "standard", section.file), "utf-8");
         expect(manifest.files[`standard/${section.file}`]).toBe(seedHash(content));
